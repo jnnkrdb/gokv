@@ -6,9 +6,9 @@ import (
 
 	"github.com/gorilla/mux"
 	"github.com/jnnkrdb/gokv/conf"
-	"github.com/jnnkrdb/gokv/pkg/gossip/functions"
-	"github.com/jnnkrdb/gokv/pkg/messaging"
-	websocket "github.com/jnnkrdb/gokv/pkg/server/webSocket"
+	"github.com/jnnkrdb/gokv/gossip/functions"
+	"github.com/jnnkrdb/gokv/gossip/messaging"
+	websocket "github.com/jnnkrdb/gokv/gossip/webSocket"
 )
 
 func DeleteBucket(w http.ResponseWriter, r *http.Request) {

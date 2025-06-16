@@ -32,10 +32,10 @@ func init() {
 
 	// load the config from the config.yaml
 	if yamlF, err := os.ReadFile(CONFIG_YAML); err != nil {
-		log.Fatalf("[ERR] couldn't read config file: %s\n", err.Error())
+		log.Fatalf("couldn't read config file: %s\n", err.Error())
 	} else {
 		if err = yaml.Unmarshal(yamlF, NC); err != nil {
-			log.Fatalf("[ERR] couldn't parse config file: %s\n", err.Error())
+			log.Fatalf("couldn't parse config file: %s\n", err.Error())
 		}
 	}
 
@@ -58,7 +58,7 @@ func init() {
 		{
 			EnvVar: "INSTANCE_NAME", Dest: &SELF_NAME, DefaultFunc: func() string {
 				if s, err := os.Hostname(); err != nil {
-					log.Fatalf("[ERR] where is my hostname?: %s\n", err.Error())
+					log.Fatalf("where is my hostname?: %s\n", err.Error())
 					return ""
 				} else {
 					return s
@@ -77,6 +77,12 @@ func init() {
 
 // this struct is parsed from an config yaml
 type NodeConfig struct {
+
+	// set the logging configs
+	Log struct {
+		Level  string `yaml:"level"`
+		Format string `yaml:"format"`
+	} `yaml:"loglevel"`
 
 	// this key says if the debug function should be enabled
 	Debug bool `yaml:"debug"`

@@ -59,4 +59,7 @@ gokv:
     debug: true
     storage:
       type: cache
+    log:
+      level: debug
+      format: text
       

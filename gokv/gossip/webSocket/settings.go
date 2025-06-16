@@ -9,7 +9,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/gorilla/websocket"
 	"github.com/jnnkrdb/gokv/conf"
-	"github.com/jnnkrdb/gokv/pkg/messaging"
+	"github.com/jnnkrdb/gokv/gossip/messaging"
 )
 
 const (

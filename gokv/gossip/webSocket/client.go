@@ -44,7 +44,6 @@ func GetNodes() []string {
 
 			log.Printf("[ERR] couldn't decode the received response body: %v\n", err)
 		}
-
 	}
 
 	return np.Nodes
@@ -54,18 +53,18 @@ func GetNodes() []string {
 // gather the current nodes in the gokv-cluster. Then tries to open a connection
 // to every node
 func CreateWSConnections() {
-
 	// range through the received nodes and creat the connections
 	for _, node := range GetNodes() {
 
 		if !strings.Contains(node, conf.SELF_NAME) {
-			go CreateWSConnectionToNode(node)
+			go ConnectTo(node)
 		}
 	}
+
 }
 
 // create the connection to a specifc node in the cluster
-func CreateWSConnectionToNode(node string) {
+func ConnectTo(node string) {
 
 	// host should look similiar to this:
 	//   - gokv-x.gokv-ws-headless.default.svc.cluster.local:5334
@@ -81,8 +80,10 @@ func CreateWSConnectionToNode(node string) {
 	log.Printf("[INF] connecting to url: %s\n", u.String())
 
 	// trying to connect to the node, if it does not work, then retry
-	var currentRetry int = 1
+	var currentRetry int = 0
 	for {
+
+		currentRetry++
 
 		if c, _, err := websocket.DefaultDialer.Dial(u.String(), WsHeader); err != nil {
 
@@ -95,7 +96,6 @@ func CreateWSConnectionToNode(node string) {
 			return
 		}
 
-		currentRetry++
 		time.Sleep(5 * time.Second)
 	}
 }

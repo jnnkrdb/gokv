@@ -5,18 +5,15 @@ import (
 	"log"
 	"time"
 
+	"github.com/jnnkrdb/gokv/apiendpoint"
 	"github.com/jnnkrdb/gokv/conf"
-	httpsocket "github.com/jnnkrdb/gokv/pkg/server/httpSocket"
-	websocket "github.com/jnnkrdb/gokv/pkg/server/webSocket"
+	websocket "github.com/jnnkrdb/gokv/gossip/webSocket"
 )
 
 func main() {
 
 	// activate logging
 	log.SetFlags(log.Ldate | log.Ltime | log.Lmicroseconds | log.Llongfile)
-
-	// print configs
-	log.Printf("config:\n%v\n\n", *conf.NC)
 
 	// load the storage backend
 	conf.LoadStorage()
@@ -56,5 +53,5 @@ func main() {
 	}()
 
 	// run http socket
-	httpsocket.RunHTTPSocket(conf.HTTP_PORT)
+	apiendpoint.RunHTTPSocket(conf.HTTP_PORT)
 }

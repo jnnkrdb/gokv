@@ -2,7 +2,6 @@ package cachestorage
 
 import (
 	"fmt"
-	"log"
 )
 
 type CacheStorage map[string]map[string]string
@@ -48,11 +47,10 @@ func (cs CacheStorage) GetKey(bucket, key string) (string, error) {
 
 func (cs CacheStorage) Write(bucket, key, value string) error {
 	if _, ok := cs[bucket]; !ok {
-		log.Printf("[WRN] couldn't indicate bucketMap -> creating new one\n")
 		cs[bucket] = make(map[string]string)
 	}
-	if tmp, ok := cs[bucket]; !ok {
-		log.Printf("[WRN] couldn't indicate bucketMap: %v", tmp)
+	// recheck if the bucket exists now
+	if _, ok := cs[bucket]; !ok {
 		return fmt.Errorf("no bucketMap found")
 	}
 	cs[bucket][key] = value

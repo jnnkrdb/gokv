@@ -1,4 +1,4 @@
-package httpsocket
+package apiendpoint
 
 import (
 	"fmt"
@@ -6,7 +6,7 @@ import (
 	"net/http"
 
 	"github.com/gorilla/mux"
-	apiv1_storage "github.com/jnnkrdb/gokv/pkg/server/httpSocket/api/v1/storage"
+	apiv1_storage "github.com/jnnkrdb/gokv/apiendpoint/api/v1/storage"
 )
 
 var router *mux.Router = mux.NewRouter().StrictSlash(true)
