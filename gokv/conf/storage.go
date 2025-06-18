@@ -3,6 +3,7 @@ package conf
 import (
 	"os"
 
+	"github.com/jnnkrdb/gokv/conf/healthz"
 	"github.com/jnnkrdb/gokv/storage"
 	"github.com/jnnkrdb/gokv/storage/cachestorage"
 )
@@ -24,4 +25,6 @@ func LoadStorage() {
 		Log.Error("the configuration for the storage is not valid. you have to decide which implementation to use.")
 		os.Exit(1)
 	}
+
+	healthz.RemoveUnreadyRoutine(healthz.Routine_Storage)
 }

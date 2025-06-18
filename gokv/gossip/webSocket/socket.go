@@ -3,12 +3,12 @@ package websocket
 import (
 	"encoding/json"
 	"fmt"
-	"log"
 	"net/http"
 
 	"github.com/gorilla/mux"
 	"github.com/gorilla/websocket"
 	"github.com/jnnkrdb/gokv/conf"
+	"github.com/jnnkrdb/gokv/conf/healthz"
 )
 
 var (
@@ -18,6 +18,8 @@ var (
 )
 
 func RunWS() {
+
+	conf.Log.Info("starting websocket endpoint", "port", conf.GOSSIP_PORT)
 
 	// handle the connections api
 	wsRouter.HandleFunc("/api/v1/connections", func(w http.ResponseWriter, r *http.Request) {
@@ -37,7 +39,10 @@ func RunWS() {
 		// parse as json and send
 		if err := json.NewEncoder(w).Encode(NodePool{Nodes: list}); err != nil {
 
-			log.Printf("[ERR] couldn't parse list to json: %v, err: %v\n", list, err)
+			conf.Log.Warn("couldn't parse list to json",
+				"list", list,
+				"error", err,
+			)
 
 			http.Error(w, "couldn't parse list to json", http.StatusInternalServerError)
 		}
@@ -47,15 +52,18 @@ func RunWS() {
 	// handle the websocket registration
 	wsRouter.HandleFunc(WebsocketPath, func(w http.ResponseWriter, r *http.Request) {
 
-		// if debug is enabled, then print the received headers
-		if conf.NC.Debug {
-			log.Printf("[INF][%s] received headers: %v\n", r.URL.String(), r.Header)
-		}
+		conf.Log.Debug("received headers",
+			"request-url", r.URL.String(),
+			"headers", r.Header,
+		)
 
 		// upgrade the connection to a websocket
 		if c, err := upgrader.Upgrade(w, r, WsHeader); err != nil {
 
-			log.Printf("[WRN][%s] error upgrading to websocket conn\n", r.URL.String())
+			conf.Log.Warn("error upgrading to websocket conn",
+				"request-url", r.URL.String(),
+				"error", err,
+			)
 
 		} else {
 
@@ -63,5 +71,10 @@ func RunWS() {
 		}
 	})
 
-	log.Fatal(http.ListenAndServe(fmt.Sprintf(":%d", conf.GOSSIP_PORT), wsRouter))
+	healthz.RemoveUnreadyRoutine(healthz.Routine_WsApi)
+
+	if err := http.ListenAndServe(fmt.Sprintf(":%d", conf.GOSSIP_PORT), wsRouter); err != nil {
+		healthz.AddUnreadyRoutine(healthz.Routine_WsApi)
+		conf.Log.Error("fatal error with websocket", "error", err)
+	}
 }
