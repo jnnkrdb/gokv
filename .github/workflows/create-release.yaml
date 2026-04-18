@@ -2,6 +2,8 @@ name: BUILD RESOURCES
 
 on:
   push:
+    branches:
+      - main
     paths-ignore:
       - '.devcontainer/**'
       - '.github/docs/**'

@@ -12,18 +12,6 @@ import (
 
 func main() {
 
-	// activate logging
-	log.SetFlags(log.Ldate | log.Ltime | log.Lmicroseconds | log.Llongfile)
-
-	// load the storage backend
-	conf.LoadStorage()
-
-	// create the socket connection to existing nodes
-	websocket.CreateWSConnections()
-
-	// start the own websocket endpoint
-	go websocket.RunWS()
-
 	// running the test function printing the current storage
 	go func() {
 		if conf.NC.Debug {
